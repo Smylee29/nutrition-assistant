@@ -1,0 +1,262 @@
+/* src/index.css
+   Global styles for NutriAssist
+   ─────────────────────────────────────────── */
+
+/* ── Google Font ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── CSS Custom Properties ───────────────── */
+:root {
+  --brand-green:       #1a6b3c;
+  --brand-green-light: #2d9e5f;
+  --brand-green-pale:  #e8f5e9;
+  --brand-amber:       #f59e0b;
+  --brand-red:         #ef4444;
+  --brand-purple:      #8b5cf6;
+  --brand-blue:        #3b82f6;
+
+  --bg-page:   #f5f7fa;
+  --bg-card:   #ffffff;
+  --text-main: #1a202c;
+  --text-muted:#6b7280;
+  --border:    #e5e7eb;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,.12);
+  --transition: 0.2s ease;
+}
+
+/* ── Reset & Base ────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-main);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Scrollbar (webkit) ──────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #999; }
+
+/* ── Bootstrap Overrides ─────────────────── */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg) !important;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.rounded-4 { border-radius: var(--radius-lg) !important; }
+.rounded-3 { border-radius: var(--radius-md) !important; }
+
+/* ── Navbar ──────────────────────────────── */
+.navbar {
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  z-index: 1030;
+}
+
+.navbar .nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 8px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  background: rgba(255,255,255,0.18);
+}
+
+/* ── Buttons ─────────────────────────────── */
+.btn {
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 10px !important;
+  transition: all var(--transition);
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-success {
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-green-light)) !important;
+  border: none !important;
+}
+
+/* ── Forms ───────────────────────────────── */
+.form-control,
+.form-select {
+  font-size: 0.875rem;
+  border-radius: 10px !important;
+  border-color: var(--border);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-green-light);
+  box-shadow: 0 0 0 3px rgba(45,158,95,.15) !important;
+}
+
+.input-group-text {
+  border-radius: 10px !important;
+  border-color: var(--border);
+  background: #f9fafb;
+}
+
+.input-group .form-control {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+.input-group .input-group-text:first-child {
+  border-radius: 10px 0 0 10px !important;
+}
+
+/* ── Tables ──────────────────────────────── */
+.table { font-size: 0.875rem; }
+.table thead th {
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+}
+
+.table tbody tr:hover { background: #fafafa; }
+
+/* ── Badges ──────────────────────────────── */
+.badge {
+  font-weight: 600;
+  font-size: 0.72rem;
+  padding: 0.35em 0.65em;
+  border-radius: 6px !important;
+}
+
+/* ── Alerts ──────────────────────────────── */
+.alert { border-radius: var(--radius-md) !important; font-size: 0.875rem; }
+
+/* ── Progress bars ───────────────────────── */
+.progress { border-radius: 50px !important; background: #e5e7eb; }
+.progress-bar { border-radius: 50px !important; transition: width 0.6s ease; }
+
+/* ── Nav Pills ───────────────────────────── */
+.nav-pills .nav-link {
+  border-radius: 10px !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.4rem 1rem;
+}
+
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-green-light));
+}
+
+/* ── Nav Tabs ────────────────────────────── */
+.nav-tabs .nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0 !important;
+  padding: 0.6rem 1.2rem;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--brand-green);
+  border-bottom-color: var(--brand-green);
+  font-weight: 700;
+}
+
+.nav-tabs { border-bottom: 1px solid var(--border); }
+
+/* ── Spinner ─────────────────────────────── */
+.spinner-border { width: 2.5rem; height: 2.5rem; border-width: 3px; }
+
+/* ── Dropdown ────────────────────────────── */
+.dropdown-menu {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.875rem;
+  padding: 0.5rem;
+}
+
+.dropdown-item {
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  transition: background var(--transition);
+}
+
+.dropdown-item:hover { background: var(--brand-green-pale); }
+.dropdown-item.text-danger:hover { background: #fef2f2; }
+
+/* ── Page fade-in ────────────────────────── */
+main { animation: fadeIn 0.25s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Hover shadow utility ────────────────── */
+.hover-shadow { transition: box-shadow var(--transition), transform var(--transition); }
+.hover-shadow:hover {
+  box-shadow: var(--shadow-md) !important;
+  transform: translateY(-2px);
+}
+
+/* ── Auth pages ──────────────────────────── */
+.auth-page .card { box-shadow: var(--shadow-lg) !important; }
+
+/* ── Chart containers ────────────────────── */
+canvas { max-width: 100%; }
+
+/* ── Table responsive scrollbar ─────────── */
+.table-responsive::-webkit-scrollbar { height: 4px; }
+.table-responsive::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+/* ── Loading skeleton ────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive tweaks ───────────────────── */
+@media (max-width: 576px) {
+  .container-fluid { padding-left: 1rem !important; padding-right: 1rem !important; }
+  h4 { font-size: 1.15rem; }
+  .card-body { padding: 1.25rem !important; }
+}

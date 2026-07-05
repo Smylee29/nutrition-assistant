@@ -1,0 +1,356 @@
+{
+  "info": {
+    "name": "NutriAssist API Collection",
+    "_postman_id": "nutriassist-v1-collection",
+    "description": "Complete Postman collection for the Nutrition Assistant App.\n\nSetup:\n1. Import this file into Postman (File → Import)\n2. Set the Collection Variable `base_url` to `http://localhost:5000`\n3. Run **Auth / Login** first — the token auto-saves to `{{token}}`\n4. All protected routes use `{{token}}` automatically via the Collection Auth header.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "client_id", "value": "", "type": "string" },
+    { "key": "mealplan_id", "value": "", "type": "string" },
+    { "key": "progress_id", "value": "", "type": "string" },
+    { "key": "user_id", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "🔍 Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health",
+        "auth": { "type": "noauth" }
+      }
+    },
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "Register (User)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"testuser@example.com\",\n  \"password\": \"Test@1234\",\n  \"role\": \"user\"\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const res = pm.response.json();",
+                "if (res.token) { pm.collectionVariables.set('token', res.token); }",
+                "if (res.user?._id) { pm.collectionVariables.set('user_id', res.user._id); }"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "Register (Dietitian)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Test Dietitian\",\n  \"email\": \"dietitian.test@example.com\",\n  \"password\": \"Test@1234\",\n  \"role\": \"dietitian\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@nutrition.app\",\n  \"password\": \"Admin@1234\"\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "const res = pm.response.json();",
+                "if (res.token) { pm.collectionVariables.set('token', res.token); console.log('Token saved!'); }",
+                "if (res.user?._id) { pm.collectionVariables.set('user_id', res.user._id); }"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "Login (Dietitian)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"priya@nutrition.app\",\n  \"password\": \"Dietitian@1234\"\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["const res = pm.response.json(); if (res.token) pm.collectionVariables.set('token', res.token);"]
+            }
+          }]
+        },
+        {
+          "name": "Login (User)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rahul@nutrition.app\",\n  \"password\": \"User@1234\"\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["const res = pm.response.json(); if (res.token) pm.collectionVariables.set('token', res.token);"]
+            }
+          }]
+        },
+        {
+          "name": "Get Me (Current User)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Client Profiles",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/clients/profile"
+          }
+        },
+        {
+          "name": "Create / Update My Profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/clients/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 28,\n  \"gender\": \"male\",\n  \"heightCm\": 175,\n  \"weightKg\": 80,\n  \"activityLevel\": \"moderately_active\",\n  \"goalType\": \"lose_weight\"\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["const res = pm.response.json(); if (res.data?._id) pm.collectionVariables.set('client_id', res.data._id);"]
+            }
+          }]
+        },
+        {
+          "name": "Get All Clients (Dietitian/Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/clients"
+          }
+        },
+        {
+          "name": "Get Client By ID (Dietitian/Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/clients/{{client_id}}"
+          }
+        },
+        {
+          "name": "Delete Client (Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/clients/{{client_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🍽️ Meal Plans",
+      "item": [
+        {
+          "name": "Get My Meal Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/mealplans/mine"
+          }
+        },
+        {
+          "name": "Create Meal Plan (Dietitian/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/mealplans",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": \"{{client_id}}\",\n  \"title\": \"Weight Loss Plan – Monday\",\n  \"day\": \"monday\",\n  \"notes\": \"Stay hydrated. Avoid processed sugar.\",\n  \"meals\": [\n    {\n      \"mealTime\": \"breakfast\",\n      \"items\": [\n        {\n          \"name\": \"Oats with milk\",\n          \"calories\": 280,\n          \"proteinG\": 12,\n          \"carbsG\": 48,\n          \"fatsG\": 5,\n          \"quantity\": \"1 bowl\"\n        },\n        {\n          \"name\": \"Boiled egg\",\n          \"calories\": 78,\n          \"proteinG\": 6,\n          \"carbsG\": 0.5,\n          \"fatsG\": 5,\n          \"quantity\": \"1 large\"\n        }\n      ]\n    },\n    {\n      \"mealTime\": \"lunch\",\n      \"items\": [\n        {\n          \"name\": \"Brown rice\",\n          \"calories\": 215,\n          \"proteinG\": 5,\n          \"carbsG\": 45,\n          \"fatsG\": 2,\n          \"quantity\": \"1 cup\"\n        },\n        {\n          \"name\": \"Dal tadka\",\n          \"calories\": 180,\n          \"proteinG\": 10,\n          \"carbsG\": 22,\n          \"fatsG\": 6,\n          \"quantity\": \"1 cup\"\n        }\n      ]\n    },\n    {\n      \"mealTime\": \"dinner\",\n      \"items\": [\n        {\n          \"name\": \"Grilled chicken\",\n          \"calories\": 165,\n          \"proteinG\": 31,\n          \"carbsG\": 0,\n          \"fatsG\": 4,\n          \"quantity\": \"100g\"\n        },\n        {\n          \"name\": \"Steamed veggies\",\n          \"calories\": 85,\n          \"proteinG\": 3,\n          \"carbsG\": 15,\n          \"fatsG\": 0.5,\n          \"quantity\": \"200g\"\n        }\n      ]\n    }\n  ]\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["const res = pm.response.json(); if (res.data?._id) pm.collectionVariables.set('mealplan_id', res.data._id);"]
+            }
+          }]
+        },
+        {
+          "name": "Get Meal Plans for a Client",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/mealplans/client/{{client_id}}"
+          }
+        },
+        {
+          "name": "Get Single Meal Plan",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/mealplans/{{mealplan_id}}"
+          }
+        },
+        {
+          "name": "Update Meal Plan (Dietitian/Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/mealplans/{{mealplan_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Weight Loss Plan\",\n  \"notes\": \"Updated notes here.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Meal Plan (Dietitian/Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/mealplans/{{mealplan_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📈 Progress",
+      "item": [
+        {
+          "name": "Log Daily Progress",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/progress",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2025-01-15\",\n  \"currentWeightKg\": 79.5,\n  \"caloriesConsumed\": 1820,\n  \"proteinConsumedG\": 95,\n  \"carbsConsumedG\": 185,\n  \"fatsConsumedG\": 55,\n  \"waterMl\": 2800,\n  \"notes\": \"Felt great today!\"\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": ["const res = pm.response.json(); if (res.data?._id) pm.collectionVariables.set('progress_id', res.data._id);"]
+            }
+          }]
+        },
+        {
+          "name": "Get My Progress Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/progress?limit=30",
+              "query": [
+                { "key": "limit", "value": "30" },
+                { "key": "startDate", "value": "2025-01-01", "disabled": true },
+                { "key": "endDate", "value": "2025-01-31", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User Progress (Admin/Dietitian)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/progress/user/{{user_id}}"
+          }
+        },
+        {
+          "name": "Delete Progress Log",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/progress/{{progress_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛡️ Admin",
+      "item": [
+        {
+          "name": "Get System Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/stats"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/admin/users?page=1&limit=20",
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "role", "value": "dietitian", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Dietitian Approval",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/admin/users/{{user_id}}/approve"
+          }
+        },
+        {
+          "name": "Update User Role",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/admin/users/{{user_id}}/role",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"dietitian\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User (Cascade)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/users/{{user_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
